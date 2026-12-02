@@ -8,7 +8,18 @@ Prayer times and Adhan for Windows 10 and 11, built with WinUI 3.
 - Notifications, reminders, tray icon, desktop widget, Windows Widgets board
 - English, Persian and Arabic, with Hijri and Jalali dates
 
-## Install
+## Download
+
+Windows 10 (2004 or later) or Windows 11, 64-bit Intel or AMD. Nothing else to install.
+
+1. Download `PrayerTimes-<version>-win-x64.zip` from the Releases page.
+2. Extract it to a folder you will keep.
+3. Run `PrayerTimes.exe`, then choose your city in Settings.
+
+The app is not code signed, so Windows SmartScreen may warn on first run: choose **More info**, then **Run anyway**.
+The download includes the tray app and desktop widget. The Win+W widget needs a build from source, see below.
+
+## Build and install from source
 
 Needs the .NET 10 SDK.
 

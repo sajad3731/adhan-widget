@@ -4,3 +4,4 @@ AppPackages/
 publish/
 *.user
 .vs/
+dist/
