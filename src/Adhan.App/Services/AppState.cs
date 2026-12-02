@@ -39,6 +39,7 @@ public static class AppState
     /// <summary>One line description of the next prayer, used by the tray tooltip.</summary>
     public static string Summary(DateTimeOffset now)
     {
+        if (!Settings.HasLocation) return Text["ChooseLocation"];
         var next = Schedule.Next(Settings, now);
         if (next is null) return Text["NoPrayer"];
         return $"{Text.Name(next.Prayer)} {Text.Time(next.Time, Settings.Use24Hour)}\n"

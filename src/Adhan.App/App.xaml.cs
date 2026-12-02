@@ -79,8 +79,11 @@ public partial class App : Application
         var now = DateTimeOffset.Now;
         try
         {
-            foreach (var (prayer, reminder) in Schedule.Due(AppState.Settings, _lastTick, now))
-                Announce(prayer, reminder);
+            if (AppState.Settings.HasLocation)
+            {
+                foreach (var (prayer, reminder) in Schedule.Due(AppState.Settings, _lastTick, now))
+                    Announce(prayer, reminder);
+            }
 
             if (now.Minute != _lastMinute)
             {

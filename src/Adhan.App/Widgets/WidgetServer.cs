@@ -141,6 +141,12 @@ internal sealed class PrayerWidgetProvider : IWidgetProvider
         var settings = AppState.Settings;
         var text = AppState.Text;
         var now = DateTimeOffset.Now;
+        if (!settings.HasLocation)
+        {
+            var prompt = new[] { Block(text["ChooseLocation"]) };
+            return JsonSerializer.Serialize(new { type = "AdaptiveCard", version = "1.5", body = prompt });
+        }
+
         var next = Schedule.Next(settings, now);
         var body = new List<object>
         {
@@ -184,6 +190,7 @@ internal sealed class PrayerWidgetProvider : IWidgetProvider
         {
             type = "TextBlock",
             text = value,
+            wrap = true,
             size,
             weight,
             isSubtle = subtle,

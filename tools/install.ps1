@@ -36,6 +36,8 @@ if ($Widgets) {
     # The package brings its own Start menu entry.
     Remove-Item $shortcutPath -ErrorAction SilentlyContinue
     Add-AppxPackage -Register (Join-Path $target 'AppxManifest.xml')
+    # The widget service caches providers; restarted so the new one shows up.
+    Get-Process Widgets, WidgetService -ErrorAction SilentlyContinue | Stop-Process -Force
     $family = (Get-AppxPackage -Name PrayerTimes).PackageFamilyName
     Start-Process "shell:AppsFolder\$family!App"
     Write-Host 'Installed. Press Win+W and add the Prayer Times widget.'

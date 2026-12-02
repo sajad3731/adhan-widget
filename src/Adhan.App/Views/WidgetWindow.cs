@@ -74,6 +74,14 @@ public sealed class WidgetWindow : Window
         _presenter.IsAlwaysOnTop = settings.WidgetOnTop;
         _root.FlowDirection = text.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
+        if (!settings.HasLocation)
+        {
+            _root.Children.Clear();
+            _root.Children.Add(Ui.Stack(2, Ui.Text(text["ChooseLocation"])));
+            FitHeight();
+            return;
+        }
+
         var panel = Ui.Stack(2, Ui.Text(settings.CityName, "SecondaryText"));
         if (next is not null)
         {
