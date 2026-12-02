@@ -49,3 +49,5 @@ Settings and `error.log` are in `%LOCALAPPDATA%\PrayerTimes`.
 ## Credits
 
 City data: [GeoNames](https://www.geonames.org/), CC BY 4.0.
+
+Persian font: [Vazirmatn](https://github.com/rastikerdar/vazirmatn), SIL Open Font License 1.1.

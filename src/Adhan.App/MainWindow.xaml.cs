@@ -20,6 +20,7 @@ public sealed partial class MainWindow : Window
         SetTitleBar(AppTitleBar);
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "app.ico"));
         Native.Resize(this, 900, 700);
+        Native.SetMinimumSize(this, 380, 480);
 
         // Closing keeps the app in the tray so Adhan still plays.
         AppWindow.Closing += (_, e) =>
@@ -35,6 +36,8 @@ public sealed partial class MainWindow : Window
     public void Render()
     {
         var text = AppState.Text;
+        Ui.ApplyControlFont();
+        TodayItem.FontFamily = SettingsItem.FontFamily = AppTitleBar.FontFamily = Ui.Font;
         Title = AppTitleBar.Title = text["AppName"];
         TodayItem.Content = text["Today"];
         SettingsItem.Content = text["Settings"];
@@ -53,6 +56,9 @@ public sealed partial class MainWindow : Window
     }
 
     public void Refresh() => _today.Render();
+
+    private void OnPaneToggleRequested(TitleBar sender, object args) =>
+        Navigation.IsPaneOpen = !Navigation.IsPaneOpen;
 
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {

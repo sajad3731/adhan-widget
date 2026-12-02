@@ -22,6 +22,7 @@ public sealed class WidgetWindow : Window
 
     public WidgetWindow(Action open)
     {
+        Title = "Prayer Times widget";
         SystemBackdrop = new DesktopAcrylicBackdrop();
         Content = _root;
 
@@ -36,6 +37,8 @@ public sealed class WidgetWindow : Window
         Native.Resize(this, Width, Height);
         Place();
 
+        // Measuring needs a loaded tree, which comes after the first render.
+        _root.Loaded += (_, _) => FitHeight();
         _root.DoubleTapped += (_, _) => open();
         _root.PointerPressed += StartDrag;
         _root.PointerMoved += Drag;
@@ -50,6 +53,7 @@ public sealed class WidgetWindow : Window
         {
             openItem.Text = AppState.Text["Open"];
             close.Text = AppState.Text["Close"];
+            openItem.FontFamily = close.FontFamily = Ui.Font;
         };
         _root.ContextFlyout = menu;
 
@@ -90,6 +94,21 @@ public sealed class WidgetWindow : Window
 
         _root.Children.Clear();
         _root.Children.Add(panel);
+        FitHeight();
+    }
+
+    // The number of rows and the line height differ by language and location.
+    private void FitHeight()
+    {
+        if (!_root.IsLoaded || _root.ActualHeight <= 0) return;
+        var scale = Native.Scale(this);
+        // Measured against what is shown now: ResizeClient miscounts a hidden title bar.
+        var frame = AppWindow.Size.Height - (int)Math.Round(_root.ActualHeight * scale);
+        var panel = (FrameworkElement)_root.Children[0];
+        panel.Measure(new Windows.Foundation.Size(
+            _root.ActualWidth - _root.Padding.Left - _root.Padding.Right, double.PositiveInfinity));
+        var content = panel.DesiredSize.Height + _root.Padding.Top + _root.Padding.Bottom;
+        AppWindow.Resize(new SizeInt32(AppWindow.Size.Width, (int)Math.Ceiling(content * scale) + frame));
     }
 
     private void Place()

@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Windows.Graphics;
 
@@ -15,6 +16,14 @@ internal static class Native
     {
         var scale = Scale(window);
         window.AppWindow.Resize(new SizeInt32((int)(width * scale), (int)(height * scale)));
+    }
+
+    public static void SetMinimumSize(Window window, int width, int height)
+    {
+        if (window.AppWindow.Presenter is not OverlappedPresenter presenter) return;
+        var scale = Scale(window);
+        presenter.PreferredMinimumWidth = (int)(width * scale);
+        presenter.PreferredMinimumHeight = (int)(height * scale);
     }
 
     public static void RoundCorners(Window window)

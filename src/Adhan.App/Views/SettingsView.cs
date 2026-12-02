@@ -99,7 +99,7 @@ public sealed class SettingsView : StackPanel
         ShowCurrent();
         return Ui.Stack(12, search, _current, detect, failure,
             Ui.Text(_text["Coordinates"], "BodyStrongTextBlockStyle"),
-            Ui.Row(12, _latitude, _longitude), _zone);
+            Ui.Halves(_latitude, _longitude), _zone);
     }
 
     private NumberBox Coordinate(string key, double min, double max, double value) => new()
@@ -107,8 +107,8 @@ public sealed class SettingsView : StackPanel
         Header = _text[key],
         Minimum = min,
         Maximum = max,
+        FontFamily = Ui.Font,
         Value = value,
-        Width = 160,
     };
 
     private void SetCoordinates()
@@ -161,6 +161,8 @@ public sealed class SettingsView : StackPanel
         _method = new ComboBox
         {
             Header = _text["Method"],
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            MaxWidth = 420,
             ItemsSource = CalculationMethod.All.Select(m => m.Name).ToList(),
             SelectedIndex = Math.Max(0, MethodIndex(_settings.MethodId)),
         };
@@ -186,6 +188,11 @@ public sealed class SettingsView : StackPanel
             value => AppState.Update(s => s.HijriAdjustment = value));
         hijri.Header = _text["HijriAdjustment"];
 
+        offsets.MinWidth = 260;
+        offsets.MaxWidth = 360;
+        offsets.HorizontalAlignment = HorizontalAlignment.Left;
+        hijri.HorizontalAlignment = HorizontalAlignment.Left;
+
         return Ui.Stack(12, _method, asr, latitude, offsets, hijri);
     }
 
@@ -209,6 +216,7 @@ public sealed class SettingsView : StackPanel
     {
         var box = new NumberBox
         {
+            FontFamily = Ui.Font,
             Value = value,
             Minimum = min,
             Maximum = max,
@@ -232,11 +240,16 @@ public sealed class SettingsView : StackPanel
             prayers.Children.Add(Ui.Pair(Ui.Text(_text.Name(prayer)), Ui.Row(12, adhan, notify)));
         }
 
+        prayers.MinWidth = 280;
+        prayers.MaxWidth = 420;
+        prayers.HorizontalAlignment = HorizontalAlignment.Left;
+
         var reminder = Number(_settings.ReminderMinutes, 0, 60,
             value => AppState.Update(s => s.ReminderMinutes = value));
         reminder.Header = _text["Reminder"];
+        reminder.HorizontalAlignment = HorizontalAlignment.Left;
 
-        var volume = new Slider { Header = _text["Volume"], Minimum = 0, Maximum = 100, Value = _settings.Volume * 100 };
+        var volume = new Slider { Header = _text["Volume"], Minimum = 0, Maximum = 100, Value = _settings.Volume * 100, MinWidth = 300, HorizontalAlignment = HorizontalAlignment.Left };
         volume.ValueChanged += (_, e) => AppState.Update(s => s.Volume = e.NewValue / 100);
 
         var stop = new Button { Content = _text["Stop"] };
